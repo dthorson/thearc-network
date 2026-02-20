@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The ARC Network</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            color: #e8e0d4;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 640px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Logo */
+        .logo {
+            margin-bottom: 3rem;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+        }
+
+        .logo svg {
+            width: 80px;
+            height: 80px;
+        }
+
+        /* Typography */
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 2.8rem;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.4rem;
+            color: #f0e6d6;
+        }
+
+        .subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: #c9a96e;
+            margin-bottom: 3rem;
+            letter-spacing: 0.03em;
+        }
+
+        .description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #b8b0a4;
+            margin-bottom: 2.5rem;
+            text-align: left;
+        }
+
+        .description p {
+            margin-bottom: 1.2rem;
+        }
+
+        .description strong {
+            color: #e8e0d4;
+            font-weight: 400;
+        }
+
+        /* Divider */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+            margin: 2.5rem auto;
+        }
+
+        /* Details */
+        .details {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .detail {
+            text-align: center;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #7a7368;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: #c9a96e;
+        }
+
+        /* Form */
+        .form-section {
+            margin-top: 1rem;
+        }
+
+        .form-section h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            color: #f0e6d6;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #7a7368;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: #141414;
+            border: 1px solid #2a2722;
+            border-radius: 6px;
+            color: #e8e0d4;
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c9a96e;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #4a4540;
+        }
+
+        .submit-btn {
+            display: inline-block;
+            padding: 0.9rem 2.8rem;
+            background: transparent;
+            border: 1px solid #c9a96e;
+            color: #c9a96e;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            font-size: 0.85rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            background: #c9a96e;
+            color: #0a0a0a;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: #4a4540;
+        }
+
+        .footer a {
+            color: #7a7368;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .footer a:hover {
+            border-color: #7a7368;
+        }
+
+        /* Thank you state */
+        .thank-you {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .thank-you h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.8rem;
+            color: #f0e6d6;
+            margin-bottom: 1rem;
+        }
+
+        .thank-you p {
+            color: #b8b0a4;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .details {
+                gap: 1.5rem;
+            }
+
+            body {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Logo -->
+        <div class="logo">
+            <img src="logo.png" alt="The ARC Network">
+        </div>
+
+        <!-- Title -->
+        <h1>THE ARC NETWORK</h1>
+        <div class="subtitle">A community of practice for intimate encounter</div>
+
+        <!-- Description -->
+        <div class="description">
+            <p>The ARC Network is a bounded community of up to 150 people committed to developing intimacy — with themselves, with others, and with life itself.</p>
+            <p>We live in a culture that is drowning in connection and starving for intimacy. We have more ways to reach each other than ever before — and less capacity to actually <strong>meet</strong> each other. We need spaces where we can practice being open, vulnerable, and honest. Places where we can <strong>speak the truth as best we know it</strong> and be met there.</p>
+            <p>An ARC is not a platform or a course. It is a <strong>vessel</strong> — built to carry something precious through the flood. A living container with a beginning, middle, and end, where you choose to weave yourself together with others through structured practice, shared teaching, and genuine encounter.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Details -->
+        <div class="details">
+            <div class="detail">
+                <div class="detail-label">Duration</div>
+                <div class="detail-value">One year</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Community</div>
+                <div class="detail-value">150 members</div>
+            </div>
+            <div class="detail">
+                <div class="detail-label">Launching</div>
+                <div class="detail-value">Second half of 2026</div>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Interest Form -->
+        <div class="form-section" id="form-section">
+            <h2>Signal your interest</h2>
+
+            <form id="interest-form" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="draw">What draws you to this?</label>
+                    <textarea id="draw" name="draw" placeholder="There's no right answer. We're curious what's alive in you that brought you here."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">I'm Interested</button>
+            </form>
+        </div>
+
+        <!-- Thank You -->
+        <div class="thank-you" id="thank-you">
+            <h2>Thank you</h2>
+            <p>We've received your interest. When the first ARC opens, you'll be among the first to know.</p>
+            <p style="margin-top: 1rem;">In the meantime, you might explore <a href="https://danielthorson.substack.com" style="color: #c9a96e; text-decoration: none; border-bottom: 1px solid #c9a96e;">The Intimate Mirror</a> — the writing that grounds this work.</p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            From <a href="https://danielthorson.substack.com">Daniel Thorson</a> · <a href="https://danielthorson.substack.com">The Intimate Mirror</a>
+        </div>
+
+    </div>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            // In production, this would POST to an API endpoint
+            // For now, just show the thank you state
+            const form = document.getElementById('form-section');
+            const thanks = document.getElementById('thank-you');
+            form.style.display = 'none';
+            thanks.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
